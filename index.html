@@ -102,7 +102,7 @@
   .shaker {
     position: absolute; top: 3.571%;
     width: 14.424%; height: 34.571%;
-    transform-origin: 50% 96%;
+    transform-origin: 50% 55%;
     cursor: pointer;
     border: 0; padding: 0; background: none;
   }
@@ -124,32 +124,26 @@
     from { opacity: 0; transform: translate(-50%, -50%) scale(1.8) rotate(-12deg); }
     to   { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0); }
   }
-  /* 흔들면 소금 알갱이가 떨어짐 */
-  .salt { position: absolute; left: 50%; top: 2%; width: 0; height: 0; pointer-events: none; }
-  .salt i {
-    position: absolute; width: 4px; height: 4px; width: .55cqw; height: .55cqw;
-    background: var(--ink); border-radius: 50%; opacity: 0;
+  /* 흔들면 병이 그릇 쪽으로 기울어서 탈탈, 소금은 로고 쪽으로 떨어짐 */
+  .shaker--s { --tilt: 138deg; }
+  .shaker--w { --tilt: -138deg; }
+  .shaker.is-shaking { animation: pour 1.8s cubic-bezier(.45,0,.3,1); z-index: 2; }
+  @keyframes pour {
+    0%   { transform: rotate(0); }
+    22%  { transform: rotate(var(--tilt)) translateY(0); }
+    31%  { transform: rotate(var(--tilt)) translateY(-9%); }
+    39%  { transform: rotate(var(--tilt)) translateY(0); }
+    48%  { transform: rotate(var(--tilt)) translateY(-9%); }
+    56%  { transform: rotate(var(--tilt)) translateY(0); }
+    65%  { transform: rotate(var(--tilt)) translateY(-9%); }
+    74%  { transform: rotate(var(--tilt)) translateY(0); }
+    100% { transform: rotate(0); }
   }
-  .shaker.is-shaking { animation: shake .9s ease-in-out; }
-  .shaker.is-shaking .salt i { animation: fall 1s ease-in forwards; }
-  .salt i:nth-child(1) { left: -2cqw;  animation-delay: .15s !important; }
-  .salt i:nth-child(2) { left: 0;      animation-delay: .25s !important; }
-  .salt i:nth-child(3) { left: 1.6cqw; animation-delay: .35s !important; }
-  .salt i:nth-child(4) { left: -.8cqw; animation-delay: .45s !important; }
-  .salt i:nth-child(5) { left: 2.4cqw; animation-delay: .55s !important; }
-  .shaker--s .salt { transform: rotate(150deg); }
-  .shaker--w .salt { transform: rotate(-150deg); }
-  @keyframes shake {
-    0%, 100% { transform: rotate(0); }
-    20% { transform: rotate(-18deg) translateY(-6%); }
-    40% { transform: rotate(14deg) translateY(-4%); }
-    60% { transform: rotate(-10deg) translateY(-2%); }
-    80% { transform: rotate(5deg); }
-  }
-  @keyframes fall {
-    0% { opacity: 0; transform: translate(0, 0); }
-    15% { opacity: 1; }
-    100% { opacity: 0; transform: translate(0, 9cqw); }
+  .salt-fx { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+  .salt-fx i {
+    position: absolute; width: 4px; height: 4px; width: .6cqw; height: .6cqw;
+    margin: -.3cqw 0 0 -.3cqw;
+    background: var(--ink); border-radius: 50%;
   }
 
   .hero-note {
@@ -333,8 +327,7 @@
   }
   /* 동작 줄이기가 켜져 있어도, 직접 탭하면 소금병은 흔들림 */
   @media (prefers-reduced-motion: reduce) {
-    .shaker.is-shaking { animation: shake .9s ease-in-out !important; }
-    .shaker.is-shaking .salt i { animation: fall 1s ease-in forwards !important; }
+    .shaker.is-shaking { animation: pour 1.8s cubic-bezier(.45,0,.3,1) !important; }
     .shaker-letter { animation: none !important; opacity: 1; }
   }
   /* ---------- 섹션 컬러: 라일락 틴, 초콜릿 식탁 ---------- */
@@ -384,12 +377,10 @@
         <button class="shaker shaker--s" type="button" aria-label="소금병 흔들기">
           <img src="img/shaker-s.png" alt="">
           <span class="shaker-letter" aria-hidden="true">S</span>
-          <span class="salt" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
         </button>
         <button class="shaker shaker--w" type="button" aria-label="소금병 흔들기">
           <img src="img/shaker-w.png" alt="">
           <span class="shaker-letter" aria-hidden="true">W</span>
-          <span class="salt" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
         </button>
       </div>
       <p class="hero-note">Classic things, unusual minds.</p>
@@ -497,11 +488,40 @@
   addEventListener('scroll', () => header.classList.toggle('is-scrolled', scrollY > 8), { passive: true });
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 소금 알갱이: 기울어진 병 뚜껑 위치에서 접시 위 로고 쪽으로 떨어짐 (위치는 테이블 기준 %)
+  const table = document.querySelector('.table');
+  const fx = document.createElement('div');
+  fx.className = 'salt-fx'; fx.setAttribute('aria-hidden', 'true');
+  table.append(fx);
+  const CAP = { s: [32, 35], w: [66, 35] };   // 기울었을 때 뚜껑 끝
+  const LOGO = [49.6, 64.1];
+  const sprinkle = btn => {
+    const [cx, cy] = CAP[btn.classList.contains('shaker--s') ? 's' : 'w'];
+    const r = table.getBoundingClientRect();
+    for (let k = 0; k < 6; k++) {
+      const g = document.createElement('i');
+      g.style.left = cx + '%'; g.style.top = cy + '%';
+      fx.append(g);
+      const tx = (LOGO[0] - cx + (Math.random() - .5) * 16) / 100 * r.width;
+      const ty = (LOGO[1] - cy + (Math.random() - .5) * 10) / 100 * r.height;
+      const mx = tx * .35 + (Math.random() - .5) * r.width * .02;
+      g.animate([
+        { transform: 'translate(0,0) scale(.6)', opacity: 0 },
+        { transform: `translate(${mx}px, ${ty * .2}px) scale(1)`, opacity: 1, offset: .15 },
+        { transform: `translate(${tx}px, ${ty}px) scale(1)`, opacity: 1, offset: .7 },
+        { transform: `translate(${tx}px, ${ty}px) scale(1)`, opacity: 0 }
+      ], { duration: 900 + Math.random() * 300, delay: Math.random() * 120, easing: 'cubic-bezier(.4,0,.9,.6)', fill: 'both' })
+        .onfinish = () => g.remove();
+    }
+  };
   document.querySelectorAll('.shaker').forEach(btn => {
     const shake = () => {
       if (btn.classList.contains('is-shaking')) return;
       btn.classList.add('is-shaking');
-      setTimeout(() => btn.classList.remove('is-shaking'), 1600);
+      // 병을 아래로 털 때마다(애니메이션 31%, 48%, 65% 지점) 소금이 나옴
+      [.31, .48, .65].forEach(t => setTimeout(() => sprinkle(btn), t * 1800));
+      setTimeout(() => btn.classList.remove('is-shaking'), 1850);
     };
     btn.addEventListener('mouseenter', () => { if (!reduce) shake(); });
     btn.addEventListener('click', shake);
