@@ -13,6 +13,10 @@
     --ink: #161514;
     --paper: #ffffff;
     --cloth: #e4e7ee;      /* 사용자 목업의 블루그레이 */
+    --lilac: #e7dbe8;      /* 플럼 빗에서 뽑은 라일락 */
+    --choco: #2e1f19;      /* 짙은 원목 식탁 */
+    --choco-ink: #f4ece2;
+    --choco-muted: #bfae9f;
     --rule-soft: #c8cdd8;
     --oxblood: #8e2a22;    /* 소금병 S, W */
     --muted: #6e6a66;
@@ -332,6 +336,26 @@
     .shaker.is-shaking .salt i { animation: fall 1s ease-in forwards !important; }
     .shaker-letter { animation: none !important; opacity: 1; }
   }
+  /* ---------- 섹션 컬러: 라일락 틴, 초콜릿 식탁 ---------- */
+  .tin-scroll { background: var(--lilac); }
+  .tin-copy .caps, .tin-copy .pick-name em { color: #6a5a6c; }
+  .pick button { box-shadow: 0 0 0 3px var(--lilac), 0 0 0 4px transparent; }
+  .pick button[aria-checked="true"] { box-shadow: 0 0 0 3px var(--lilac), 0 0 0 4px var(--ink); }
+
+  .menu { background: var(--choco); color: var(--choco-ink); }
+  .menu-head { border-bottom-color: var(--choco-ink); }
+  .menu-head a.caps { color: var(--choco-ink); }
+  .menu-kicker, .menu .menu-sub { color: var(--choco-muted); }
+  .menu .dots { border-bottom-color: #7d6a5e; }
+  .menu .quote { color: #f0a493; }
+  .menu :focus-visible { outline-color: var(--choco-ink); }
+  /* 빗 뒤에 떨어지는 식탁 조명 */
+  .shot::before {
+    content: ""; position: absolute; inset: -6% -10%;
+    background: radial-gradient(ellipse 50% 46% at 50% 52%, rgba(255, 228, 196, .16), rgba(255, 228, 196, .05) 55%, transparent 72%);
+    pointer-events: none;
+  }
+  .menu .shot img { filter: drop-shadow(0 24px 22px rgba(0, 0, 0, .45)); }
 </style>
 </head>
 <body>
