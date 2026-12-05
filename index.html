@@ -24,7 +24,8 @@
     --serif: "Bodoni Moda", "Didot", "Times New Roman", serif;
     --serif-kr: "Noto Serif KR", "AppleMyungjo", serif;
     --script: "Great Vibes", cursive;
-    --salt-red: #d63a2f;
+    --salt-red: #cc2a3c;   /* 체리 레드 */
+    --salt-red-on-dark: #e8566a; /* 같은 체리, 초콜릿 위 가독성용 */
     --sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
 
     --pad: clamp(20px, 4.5vw, 64px);
@@ -347,7 +348,7 @@
   .menu-head a.caps { color: var(--choco-ink); white-space: nowrap; }
   .menu-kicker, .menu .menu-sub { color: var(--choco-muted); }
   .menu .dots { border-bottom-color: #7d6a5e; }
-  .menu .quote { color: #f0a493; }
+  .menu .quote { color: var(--salt-red-on-dark); }
   .menu :focus-visible { outline-color: var(--choco-ink); }
   /* 빗 뒤에 떨어지는 식탁 조명 */
   .shot::before {
