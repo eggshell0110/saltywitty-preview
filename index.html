@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SALTY WITTY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Noto+Serif+KR:wght@400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+  :root {
+    --ink: #161514;
+    --paper: #ffffff;
+    --cloth: #e4e7ee;      /* 사용자 목업의 블루그레이 */
+    --rule-soft: #c8cdd8;
+    --oxblood: #8e2a22;    /* 소금병 S, W */
+    --muted: #6e6a66;
+
+    --serif: "Bodoni Moda", "Didot", "Times New Roman", serif;
+    --serif-kr: "Noto Serif KR", "AppleMyungjo", serif;
+    --script: "Great Vibes", cursive;
+    --salt-red: #d63a2f;
+    --sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+
+    --pad: clamp(20px, 4.5vw, 64px);
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 1px solid var(--ink); outline-offset: 5px; }
+
+  .caps {
+    font-family: var(--sans);
+    font-size: 11px; font-weight: 500;
+    letter-spacing: .18em; text-transform: uppercase;
+  }
+
+  /* ---------- header ---------- */
+  .site-header {
+    position: sticky; top: 0; z-index: 10;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 16px var(--pad);
+    background: rgba(255,255,255,.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .3s;
+  }
+  .site-header.is-scrolled { border-bottom-color: var(--rule-soft); }
+  .brand img { height: 34px; width: auto; }
+  .nav-main { display: flex; gap: clamp(24px, 3.6vw, 56px); }
+  .nav-user { display: flex; gap: 24px; justify-self: end; }
+  .nav-main a, .nav-user a {
+    padding: 4px 0;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size .3s;
+  }
+  .nav-main a:hover, .nav-user a:hover { background-size: 100% 1px; }
+  .nav-user a { color: #444; }
+
+  /* ---------- hero ---------- */
+  .hero {
+    min-height: min(calc(90svh - 66px), 880px);
+    display: grid; place-items: center;
+    padding: clamp(32px, 6vh, 72px) var(--pad) clamp(48px, 9vh, 104px);
+  }
+  .hero > div { width: 100%; }
+  .table {
+    position: relative;
+    margin: 0 auto;
+    width: min(640px, 100%);
+    aspect-ratio: 1650 / 1400;
+    container-type: inline-size;
+    animation: rise 1.2s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .table-base { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .plate-mark {
+    position: absolute;
+    left: 49.6%; top: 64.1%;
+    width: 18.2%;
+    transform: translate(-50%, -50%) rotate(-2deg);
+  }
+  .shaker {
+    position: absolute; top: 3.571%;
+    width: 14.424%; height: 34.571%;
+    transform-origin: 50% 96%;
+    cursor: pointer;
+    border: 0; padding: 0; background: none;
+  }
+  .shaker img { width: 100%; height: 100%; }
+  .shaker--s { left: 15.515%; }
+  .shaker--w { left: 66.909%; }
+  .shaker-letter {
+    position: absolute; left: 50%; top: 67%;
+    transform: translate(-50%, -50%);
+    font-family: var(--script);
+    font-size: 40px; font-size: 7cqw; line-height: 1;
+    color: var(--salt-red);
+    pointer-events: none;
+    animation: stamp .5s cubic-bezier(.3,1.6,.5,1) both;
+  }
+  .shaker--s .shaker-letter { animation-delay: .6s; }
+  .shaker--w .shaker-letter { animation-delay: .8s; }
+  @keyframes stamp {
+    from { opacity: 0; transform: translate(-50%, -50%) scale(1.8) rotate(-12deg); }
+    to   { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0); }
+  }
+  /* 흔들면 소금 알갱이가 떨어짐 */
+  .salt { position: absolute; left: 50%; top: 2%; width: 0; height: 0; pointer-events: none; }
+  .salt i {
+    position: absolute; width: 4px; height: 4px; width: .55cqw; height: .55cqw;
+    background: var(--ink); border-radius: 50%; opacity: 0;
+  }
+  .shaker.is-shaking { animation: shake .9s ease-in-out; }
+  .shaker.is-shaking .salt i { animation: fall 1s ease-in forwards; }
+  .salt i:nth-child(1) { left: -2cqw;  animation-delay: .15s !important; }
+  .salt i:nth-child(2) { left: 0;      animation-delay: .25s !important; }
+  .salt i:nth-child(3) { left: 1.6cqw; animation-delay: .35s !important; }
+  .salt i:nth-child(4) { left: -.8cqw; animation-delay: .45s !important; }
+  .salt i:nth-child(5) { left: 2.4cqw; animation-delay: .55s !important; }
+  .shaker--s .salt { transform: rotate(150deg); }
+  .shaker--w .salt { transform: rotate(-150deg); }
+  @keyframes shake {
+    0%, 100% { transform: rotate(0); }
+    20% { transform: rotate(-18deg) translateY(-6%); }
+    40% { transform: rotate(14deg) translateY(-4%); }
+    60% { transform: rotate(-10deg) translateY(-2%); }
+    80% { transform: rotate(5deg); }
+  }
+  @keyframes fall {
+    0% { opacity: 0; transform: translate(0, 0); }
+    15% { opacity: 1; }
+    100% { opacity: 0; transform: translate(0, 9cqw); }
+  }
+
+  .hero-note {
+    margin: clamp(28px, 5vh, 48px) 0 0;
+    text-align: center;
+    font-family: var(--serif); font-style: italic;
+    font-size: clamp(16px, 1.5vw, 19px);
+    color: #3b3936;
+    animation: rise 1.2s .25s cubic-bezier(.2,.7,.2,1) both;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- products ---------- */
+  .menu {
+    background: var(--cloth);
+    padding: clamp(64px, 9vw, 128px) var(--pad) clamp(80px, 10vw, 148px);
+  }
+  .menu-head {
+    max-width: 1200px; margin: 0 auto clamp(40px, 6vw, 80px);
+    display: flex; align-items: baseline; justify-content: space-between; gap: 24px;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 14px;
+  }
+  .menu-title {
+    margin: 0;
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(30px, 3.6vw, 48px); line-height: 1.05; letter-spacing: -.01em;
+  }
+  .menu-head a.caps { color: var(--ink); }
+  .menu-kicker { margin: 10px 0 0; font-family: var(--serif); font-style: italic; font-size: 16px; color: #4a4845; }
+
+  .grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: clamp(28px, 5vw, 80px);
+    list-style: none; padding: 0;
+  }
+  .item a { display: block; }
+  .item figure { margin: 0; }
+  .shot {
+    position: relative;
+    height: clamp(320px, 37vw, 500px);
+  }
+  .shot img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%; object-fit: contain;
+    filter: drop-shadow(0 22px 22px rgba(28, 32, 46, .14));
+    transition: transform .7s cubic-bezier(.2,.8,.2,1);
+  }
+  .item a:hover .shot img,
+  .item a:focus-visible .shot img { transform: translateY(-6px); }
+
+  .menu-line {
+    margin-top: 30px;
+    display: flex; align-items: baseline; gap: 10px;
+  }
+  .menu-line .name {
+    font-family: var(--serif); font-style: italic; font-size: 19px; line-height: 1.25;
+  }
+  .menu-line .dots {
+    flex: 1; min-width: 16px;
+    border-bottom: 1px dotted #77757a;
+    transform: translateY(-5px);
+  }
+  .menu-line .price {
+    white-space: nowrap;
+    font-size: 14px; font-variant-numeric: tabular-nums; letter-spacing: .02em;
+  }
+  .quote { margin: 4px 0 0; font-family: var(--serif); font-style: italic; font-size: 15px; color: var(--salt-red); }
+  .menu-sub { margin: 8px 0 0; color: var(--muted); }
+
+  /* ---------- who said so? ---------- */
+  .wss {
+    padding: clamp(96px, 13vw, 176px) var(--pad);
+    display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px);
+    align-items: center; max-width: 1120px; margin: 0 auto;
+  }
+  .wss-mark { justify-self: center; width: min(170px, 46%); }
+  .wss-copy .caps { color: var(--muted); margin: 0 0 22px; }
+  .wss-title { margin: 0 0 22px; font-family: var(--serif); font-style: italic; font-size: clamp(28px, 3vw, 38px); line-height: 1.2; }
+  .wss-title span { display: block; margin-top: 6px; font-family: var(--serif-kr); font-style: normal; font-size: 14px; color: var(--muted); }
+  .wss-copy p.body {
+    margin: 0 0 18px; max-width: 30em;
+    font-family: var(--serif-kr); font-size: 16px; line-height: 1.95;
+  }
+  .wss-copy a.caps {
+    display: inline-block; margin-top: 14px; color: var(--ink);
+    border-bottom: 1px solid var(--ink); padding-bottom: 4px;
+  }
+
+  /* ---------- footer ---------- */
+  .site-footer {
+    border-top: 1px solid var(--ink);
+    padding: 44px var(--pad) 52px;
+    display: grid; grid-template-columns: auto 1fr auto; gap: 40px; align-items: start;
+  }
+  .site-footer .brand img { height: 40px; }
+  .foot-info { font-size: 12px; line-height: 1.9; color: var(--muted); }
+  .foot-links { display: flex; gap: 24px; }
+  .foot-tag { display: block; margin-bottom: 10px; color: var(--ink); font-size: 11px; font-weight: 500; letter-spacing: .18em; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 860px) {
+    .site-header { grid-template-columns: auto 1fr; row-gap: 12px; padding-block: 14px 12px; }
+    .nav-main { grid-column: 1 / -1; grid-row: 2; justify-content: center; gap: 28px; }
+    .nav-user { gap: 16px; }
+    .brand img { height: 30px; }
+    .hero { min-height: 0; padding-top: 44px; }
+    .grid { grid-template-columns: 1fr 1fr; gap: 40px 16px; }
+    .shot { height: clamp(260px, 62vw, 420px); }
+    .menu-line { flex-direction: column; gap: 4px; margin-top: 18px; }
+    .menu-line .dots { display: none; }
+    .menu-line .name { font-size: 16px; }
+    .menu-sub { font-size: 9.5px; letter-spacing: .1em; }
+    .wss { grid-template-columns: 1fr; text-align: center; }
+    .wss-mark { width: 130px; }
+  .wss-copy p.body { margin-inline: auto; font-size: 15px; }
+    .site-footer { grid-template-columns: 1fr; gap: 24px; }
+  }
+  @media (max-width: 400px) {
+    .nav-main { gap: 18px; letter-spacing: .12em; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header" id="top">
+  <a class="brand" href="#top" aria-label="SALTY WITTY 홈"><img src="img/wordmark.svg" alt="SALTY WITTY"></a>
+  <nav class="nav-main caps" aria-label="카테고리">
+    <a href="#dressing-table">Dressing Table</a>
+    <a href="#">Writing Table</a>
+    <a href="#about">About</a>
+  </nav>
+  <nav class="nav-user caps" aria-label="계정">
+    <a href="#">Login</a>
+    <a href="#">Join</a>
+    <a href="#">Cart (0)</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-label="SALTY WITTY">
+    <div>
+      <div class="table">
+        <img class="table-base" src="img/table-base.png" alt="">
+        <img class="plate-mark" src="img/wordmark.svg" alt="SALTY WITTY">
+        <button class="shaker shaker--s" type="button" aria-label="소금병 흔들기">
+          <img src="img/shaker-s.png" alt="">
+          <span class="shaker-letter" aria-hidden="true">S</span>
+          <span class="salt" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </button>
+        <button class="shaker shaker--w" type="button" aria-label="소금병 흔들기">
+          <img src="img/shaker-w.png" alt="">
+          <span class="shaker-letter" aria-hidden="true">W</span>
+          <span class="salt" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </button>
+      </div>
+      <p class="hero-note">Classic things, unusual minds.</p>
+    </div>
+  </section>
+
+  <section class="menu" id="dressing-table" aria-labelledby="menu-title">
+    <div class="menu-head">
+      <div><h2 class="menu-title" id="menu-title">Dressing Table</h2><p class="menu-kicker">A collection of things that make you look twice.</p></div>
+      <a class="caps" href="#">View all</a>
+    </div>
+
+    <ul class="grid">
+      <li class="item">
+        <a href="#">
+          <figure>
+            <div class="shot">
+              <img src="img/plum.png" alt="딥 플럼 아세테이트 위에 하늘색 고양이를 올린 헤어 브러쉬">
+            </div>
+            <figcaption>
+              <div class="menu-line"><span class="name">Hochan in Plum</span><span class="dots"></span><span class="price">₩42,000</span></div>
+              <p class="quote">“Who said so?”</p>
+              <p class="menu-sub caps">Cellulose acetate hair brush, 70 × 160 mm</p>
+            </figcaption>
+          </figure>
+        </a>
+      </li>
+      <li class="item">
+        <a href="#">
+          <figure>
+            <div class="shot">
+              <img src="img/tortoise.png" alt="다크 토터스쉘 아세테이트 위에 하늘색 고양이를 올린 헤어 브러쉬">
+            </div>
+            <figcaption>
+              <div class="menu-line"><span class="name">Hochan in Tortoiseshell</span><span class="dots"></span><span class="price">₩42,000</span></div>
+              <p class="quote">“Meow.”</p>
+              <p class="menu-sub caps">Cellulose acetate hair brush, 70 × 160 mm</p>
+            </figcaption>
+          </figure>
+        </a>
+      </li>
+      <li class="item">
+        <a href="#">
+          <figure>
+            <div class="shot">
+              <img src="img/horse.png" alt="크림 펄 아세테이트 위에 안경 쓴 말을 올린 헤어 브러쉬">
+            </div>
+            <figcaption>
+              <div class="menu-line"><span class="name">Horse in Pearl</span><span class="dots"></span><span class="price">₩42,000</span></div>
+              <p class="quote">“Sorry, not impressed.”</p>
+              <p class="menu-sub caps">Cellulose acetate hair brush, 70 × 160 mm</p>
+            </figcaption>
+          </figure>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="wss" id="about" aria-label="About">
+    <img class="wss-mark" src="img/who-said-so.svg" alt="who said so?">
+    <div class="wss-copy">
+      <p class="caps">About</p>
+      <p class="wss-title">Salt &amp; Wit<span>소금과 위트</span></p>
+      <p class="body">아름다운 물건에 담긴 작고 유쾌한 반항심.<br>필요한 것에 위트를 더하고, 평범한 것에 예상 밖의 매력을 더해요.</p>
+      <p class="body">SALTY WITTY는 클래식하고 빈티지한 아름다움에 엉뚱하고 예상치 못한 요소를 더해요. 남들이 정한 기준보다 자신만의 취향을 즐기는 사람들을 위해 만들어요.</p>
+      <a class="caps" href="#">Read more</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <a class="brand" href="#top" aria-label="맨 위로"><img src="img/wordmark.svg" alt="SALTY WITTY"></a>
+  <div class="foot-info"><span class="foot-tag">A LITTLE ODD WORLD.</span>상호 솔티위티 &nbsp;|&nbsp; 대표 000<br>사업자등록번호 000-00-00000 &nbsp;|&nbsp; 통신판매업 신고 제0000-서울00-0000호<br>서울특별시 000구 000로 00 &nbsp;|&nbsp; 고객센터 평일 11:00–17:00<br>© SALTY WITTY</div>
+  <nav class="foot-links caps" aria-label="푸터">
+    <a href="#">Instagram</a>
+    <a href="#">Contact</a>
+  </nav>
+</footer>
+
+<script>
+  const header = document.querySelector('.site-header');
+  addEventListener('scroll', () => header.classList.toggle('is-scrolled', scrollY > 8), { passive: true });
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.shaker').forEach(btn => {
+    const shake = () => {
+      if (reduce || btn.classList.contains('is-shaking')) return;
+      btn.classList.add('is-shaking');
+      setTimeout(() => btn.classList.remove('is-shaking'), 1600);
+    };
+    btn.addEventListener('mouseenter', shake);
+    btn.addEventListener('click', shake);
+    btn.addEventListener('touchstart', shake, { passive: true });
+  });
+
+  // 터치 기기에는 마우스오버가 없으니, 히어로가 보이면 소금병이 알아서 한 번씩 흔들림
+  if (!reduce && matchMedia('(hover: none)').matches) {
+    const shakers = [...document.querySelectorAll('.shaker')];
+    let timer = null;
+    const round = () => shakers.forEach((b, i) => setTimeout(() => b.dispatchEvent(new Event('click')), i * 450));
+    new IntersectionObserver(([e]) => {
+      clearInterval(timer);
+      if (e.isIntersecting) { setTimeout(round, 1300); timer = setInterval(round, 5000); }
+    }, { threshold: .5 }).observe(document.querySelector('.table'));
+  }
+</script>
+</body>
+</html>
