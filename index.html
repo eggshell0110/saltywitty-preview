@@ -271,6 +271,12 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
+  /* 동작 줄이기가 켜져 있어도, 직접 탭하면 소금병은 흔들림 */
+  @media (prefers-reduced-motion: reduce) {
+    .shaker.is-shaking { animation: shake .9s ease-in-out !important; }
+    .shaker.is-shaking .salt i { animation: fall 1s ease-in forwards !important; }
+    .shaker-letter { animation: none !important; opacity: 1; }
+  }
 </style>
 </head>
 <body>
@@ -390,11 +396,11 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('.shaker').forEach(btn => {
     const shake = () => {
-      if (reduce || btn.classList.contains('is-shaking')) return;
+      if (btn.classList.contains('is-shaking')) return;
       btn.classList.add('is-shaking');
       setTimeout(() => btn.classList.remove('is-shaking'), 1600);
     };
-    btn.addEventListener('mouseenter', shake);
+    btn.addEventListener('mouseenter', () => { if (!reduce) shake(); });
     btn.addEventListener('click', shake);
     btn.addEventListener('touchstart', shake, { passive: true });
   });
