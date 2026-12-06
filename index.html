@@ -6,7 +6,7 @@
 <title>SALTY WITTY</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Noto+Serif+KR:wght@400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Noto+Serif+KR:wght@400;500&family=Great+Vibes&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <style>
   :root {
@@ -77,17 +77,38 @@
   .nav-main a:hover, .nav-user a:hover { background-size: 100% 1px; }
   .nav-user a { color: #444; }
 
-  /* ---------- hero ---------- */
-  .hero {
-    min-height: min(calc(90svh - 66px), 880px);
-    display: grid; place-items: center;
-    padding: clamp(32px, 6vh, 72px) var(--pad) clamp(48px, 9vh, 104px);
+  /* ---------- hero: 신문 1면 ---------- */
+  .front-wrap { background: #d9d6cf; padding: clamp(20px, 3.5vw, 56px) var(--pad) clamp(40px, 6vw, 88px); }
+  .front-wrap .paper-sheet { animation: rise 1s cubic-bezier(.2,.7,.2,1) both; }
+  .front {
+    display: grid; grid-template-columns: 1fr 2.5fr 1fr;
   }
-  .hero > div { width: 100%; }
+  .front-col { padding-top: 4px; }
+  .front-col--l { padding-right: clamp(14px, 2vw, 28px); border-right: 1px solid var(--news-rule); }
+  .front-col--r { padding-left: clamp(14px, 2vw, 28px); border-left: 1px solid var(--news-rule); }
+  .front-lead { padding: 0 clamp(16px, 2.6vw, 40px); }
+  .front-lead .hed { font-size: clamp(30px, 3.6vw, 52px); }
+  .front-lead .dek { margin-bottom: 8px; }
+  .front-fig { margin: 0; }
+  .front-fig figcaption {
+    margin-top: 6px; text-align: center; font-family: var(--sans);
+    font-size: 12px; color: var(--news-muted);
+  }
+  .index-hed { margin: 0 0 10px; font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase; text-align: center; padding-bottom: 8px; border-bottom: 3px double var(--news-rule); }
+  .index { list-style: none; margin: 0; padding: 0; }
+  .index li { border-bottom: 1px solid #b9b4aa; }
+  .index a { display: block; padding: 10px 0; }
+  .index b { display: block; font-size: 16px; line-height: 1.2; }
+  .index span { display: block; margin-top: 3px; font-size: 12.5px; font-style: italic; color: var(--news-muted); }
+  .index em { float: right; font-style: normal; font-family: var(--sans); font-size: 10.5px; letter-spacing: .12em; color: var(--news-muted); }
+  .index a:hover b, .index a:focus-visible b { text-decoration: underline; text-underline-offset: 3px; }
+  .front-col--r .cols { columns: 1; column-rule: 0; }
+  .front-col--r .kicker { margin: 0 0 6px; font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase; text-align: center; }
+  .front-col--r .col-hed { margin: 0 0 10px; font-size: 20px; font-weight: 700; line-height: 1.15; text-align: center; padding-bottom: 10px; border-bottom: 1px solid var(--news-rule); }
   .table {
     position: relative;
     margin: 0 auto;
-    width: min(640px, 100%);
+    width: min(500px, 100%);
     aspect-ratio: 1650 / 1400;
     container-type: inline-size;
     animation: rise 1.2s cubic-bezier(.2,.7,.2,1) both;
@@ -146,14 +167,6 @@
     background: var(--ink); border-radius: 50%;
   }
 
-  .hero-note {
-    margin: clamp(28px, 5vh, 48px) 0 0;
-    text-align: center;
-    font-family: var(--serif); font-style: italic;
-    font-size: clamp(16px, 1.5vw, 19px);
-    color: #3b3936;
-    animation: rise 1.2s .25s cubic-bezier(.2,.7,.2,1) both;
-  }
   @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
   /* ---------- products ---------- */
@@ -176,8 +189,8 @@
   .menu-kicker { margin: 10px 0 0; font-family: var(--serif); font-style: italic; font-size: 16px; color: #4a4845; }
 
   .grid {
-    max-width: 1200px; margin: 0 auto;
-    display: grid; grid-template-columns: repeat(3, 1fr);
+    max-width: 920px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(2, 1fr);
     gap: clamp(28px, 5vw, 80px);
     list-style: none; padding: 0;
   }
@@ -215,55 +228,117 @@
   .quote { margin: 4px 0 0; font-family: var(--serif); font-style: italic; font-size: 15px; color: var(--salt-red); }
   .menu-sub { margin: 8px 0 0; color: var(--muted); }
 
-  /* ---------- tin: 빗이 틴에서 솟아오름 ---------- */
+
+  /* ---------- dining table: 솔티위티 가짜 신문 ---------- */
+  .paper, .front-wrap { --news: #f4f1ea; --news-ink: #1b1a18; --news-rule: #1b1a18; --news-muted: #55524c; }
+  .paper {
+    background: #d9d6cf;
+    padding: clamp(48px, 7vw, 104px) var(--pad);
+  }
+  .paper-sheet {
+    max-width: 1200px; margin: 0 auto;
+    background: var(--news); color: var(--news-ink);
+    padding: clamp(20px, 3.4vw, 48px) clamp(18px, 3.6vw, 52px) clamp(32px, 4vw, 56px);
+    box-shadow: 0 1px 0 rgba(0,0,0,.05), 0 30px 60px -30px rgba(40, 30, 20, .35);
+    font-family: "Old Standard TT", var(--serif), serif;
+  }
+  .table .table-base, .table .shaker img { mix-blend-mode: multiply; }
+  .paper a, .front-wrap a { color: inherit; text-decoration: none; }
+  .paper-mast {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px;
+    padding-bottom: 12px;
+  }
+  .paper-name {
+    margin: 0; text-align: center;
+    font-family: "UnifrakturMaguntia", serif; font-weight: 400;
+    font-size: clamp(36px, 5.2vw, 74px); line-height: 1; letter-spacing: .005em; white-space: nowrap;
+  }
+  .paper-ear {
+    margin: 0; justify-self: start; width: 140px;
+    border: 1px solid var(--news-rule); padding: 8px 10px;
+    font-size: 12.5px; line-height: 1.4; text-align: center;
+  }
+  .paper-ear--l { font-style: italic; }
+  .paper-ear--r { justify-self: end; }
+  .paper-dateline {
+    display: flex; justify-content: space-between; gap: 16px;
+    border-top: 1px solid var(--news-rule); border-bottom: 3px double var(--news-rule);
+    padding: 6px 2px; margin-bottom: clamp(20px, 2.6vw, 32px);
+    font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+  }
+  .paper-body {
+    display: grid; grid-template-columns: 2.1fr 1fr; gap: 0;
+  }
+  .story--lead { padding-right: clamp(18px, 2.4vw, 32px); border-right: 1px solid var(--news-rule); }
+  .paper-side { padding-left: clamp(18px, 2.4vw, 32px); }
+
+  .hed {
+    margin: 0; font-weight: 700; text-align: center;
+    font-size: clamp(30px, 4vw, 54px); line-height: 1.02; letter-spacing: -.01em;
+  }
+  .dek {
+    margin: 12px auto 18px; max-width: 34em; text-align: center;
+    font-style: italic; font-size: clamp(15px, 1.4vw, 18px); line-height: 1.35;
+    padding-bottom: 14px; border-bottom: 1px solid var(--news-rule);
+  }
+  .story-fig { margin: 0 0 18px; }
+  .story-fig img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; mix-blend-mode: multiply; }
+  .story-fig figcaption, .ad-price, .price {
+    font-family: var(--sans); font-variant-numeric: tabular-nums;
+  }
+  .story-fig figcaption {
+    display: flex; justify-content: space-between; gap: 12px;
+    margin-top: 8px; font-size: 12px; color: var(--news-muted);
+  }
+  .story-fig .price { color: var(--news-ink); font-weight: 600; }
+  .story-link:hover .hed, .story-link:focus-visible .hed { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+  .cols { columns: 3 13em; column-gap: 24px; column-rule: 1px solid #b9b4aa; }
+  .cols p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.5; text-align: left; }
+  .cols .by + p::first-letter { font-size: 3.1em; float: left; line-height: .9; padding: 4px 6px 0 0; font-weight: 700; }
+  .cols .by { margin-bottom: 6px; text-align: left; font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; }
+
+  .ad {
+    display: block; text-align: center;
+    border: 3px double var(--news-rule); padding: 14px 14px 16px;
+  }
+  .ad-kicker { margin: 0 0 6px; font-size: 9.5px; letter-spacing: .24em; text-transform: uppercase; color: var(--news-muted); }
+  .ad-hed { margin: 0; font-family: var(--script); font-size: clamp(40px, 3.6vw, 54px); line-height: 1; color: var(--salt-red); }
+  .ad-sub { margin: 4px 0 12px; font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+  .ad img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+  .ad-copy { margin: 12px 0 8px; font-style: italic; font-size: 16px; line-height: 1.35; }
+  .ad-price { margin: 0; font-size: 12px; letter-spacing: .06em; }
+  .ad:hover .ad-hed, .ad:focus-visible .ad-hed { text-decoration: underline; text-decoration-thickness: 1px; }
+
+  .column { margin-top: 22px; padding-top: 14px; border-top: 3px double var(--news-rule); text-align: center; }
+  .column-kicker { margin: 0; font-size: 10px; letter-spacing: .22em; text-transform: uppercase; }
+  .column-hed { margin: 6px 0 10px; font-size: 21px; font-weight: 700; line-height: 1.15; }
+  .column-fig { display: block; width: 82%; margin: 0 auto 10px; mix-blend-mode: multiply; }
+  .column-copy { margin: 0; font-size: 14px; line-height: 1.5; text-align: left; }
+
+  /* ---------- tin: 닫힌 틴 크게 → 열린 틴 두 장 ---------- */
   .tin {
     max-width: 1200px; margin: 0 auto;
-    padding: clamp(24px, 4vw, 48px) var(--pad);
-    display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center;
+    padding: clamp(72px, 10vw, 140px) var(--pad);
+    text-align: center;
   }
-  .tin-stage {
-    position: relative;
-    padding-top: 38%;              /* 빗이 솟아오를 자리 */
-  }
-  .tin-shot { position: relative; z-index: 2; width: 100%; filter: drop-shadow(0 30px 30px rgba(28,32,46,.18)); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
-  .tin-brush {
-    position: absolute; z-index: 1;
-    left: 50%; top: 52%;
-    height: 66%; width: auto;
-    transform: translate(-50%, calc(var(--p) * -62%)) rotate(calc(var(--p) * -9deg));
-    transition: transform .25s linear;
-    filter: drop-shadow(0 12px 14px rgba(28,32,46,.18));
-  }
-  .tin-brush.is-sinking { transform: translate(-50%, 0) rotate(0); transition: transform .35s ease-in; }
-  .tin-copy .caps { color: var(--muted); margin: 0 0 18px; }
-  .tin-title { margin: 0 0 22px; font-family: var(--serif); font-weight: 400; font-style: italic; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.1; }
-  .tin-copy p.body { margin: 0 0 30px; max-width: 30em; font-family: var(--serif-kr); font-size: 16px; line-height: 1.95; }
-  .tin-copy .pick-label { margin-bottom: 12px; }
-  .pick { display: flex; gap: 14px; }
-  .pick button {
-    width: 34px; height: 34px; border-radius: 50%; padding: 0; cursor: pointer;
-    background: var(--c); border: 1px solid rgba(0,0,0,.15);
-    box-shadow: 0 0 0 3px #fff, 0 0 0 4px transparent;
-    transition: box-shadow .2s;
-  }
-  .pick button[aria-checked="true"] { box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--ink); }
-  .pick-name { margin: 16px 0 0; font-family: var(--serif); font-style: italic; font-size: 18px; }
-  .pick-name em { font-family: var(--sans); font-style: normal; font-size: 13px; color: var(--muted); }
-
-  .tin-scroll { height: 220vh; }
-  .tin-scroll .tin { position: sticky; top: 70px; min-height: calc(100vh - 70px); }
-  .tin-shot, .tin-brush { transition: opacity .3s; }
-  .tin-stage .tin-shot { opacity: calc(1 - var(--q)); }
-  .tin-stage .tin-brush { opacity: calc(1 - var(--q)); }
-  .tin-open {
-    position: absolute; z-index: 3; left: 50%; bottom: -2%;
-    width: 92%;
-    opacity: var(--q);
-    transform: translateX(-50%) scale(calc(.94 + var(--q) * .06));
-    filter: drop-shadow(0 30px 30px rgba(28,32,46,.18));
-    pointer-events: none;
-  }
-  .tin-stage.is-open + .tin-copy .pick { opacity: .35; pointer-events: none; }
+  .tin-copy { max-width: 34em; margin: 0 auto clamp(28px, 4vw, 48px); }
+  .tin-copy .caps { margin: 0 0 18px; }
+  .tin-title { margin: 0 0 22px; font-family: var(--serif); font-weight: 400; font-style: italic; font-size: clamp(34px, 4vw, 54px); line-height: 1.1; }
+  .tin-copy p.body { margin: 0 auto; max-width: 30em; font-family: var(--serif-kr); font-size: 16px; line-height: 1.95; }
+  .tin-closed { margin: 0 auto; width: min(680px, 100%); }
+  .tin-closed img, .tin-open-pair img { width: 100%; height: auto; filter: drop-shadow(0 30px 30px rgba(28,32,46,.18)); }
+  .tin figcaption { margin-top: 18px; }
+  .tin-open-head { margin: clamp(72px, 10vw, 140px) 0 clamp(28px, 4vw, 48px); font-family: var(--serif); font-style: italic; font-size: clamp(24px, 2.6vw, 34px); }
+  .tin-open-pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 5vw, 72px); }
+  .tin-open-pair figure { margin: 0; }
+  .tin-open-pair a { display: block; }
+  .tin-open-pair .name { font-family: var(--serif); font-style: italic; font-size: 19px; }
+  .tin-open-pair .name em { font-family: var(--sans); font-style: normal; font-size: 13px; }
+  .tin-open-pair a:hover .name, .tin-open-pair a:focus-visible .name { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+  .reveal.is-in { opacity: 1; transform: none; }
+  .tin-open-pair .reveal:nth-child(2) { transition-delay: .15s; }
 
   /* ---------- who said so? ---------- */
   .wss {
@@ -301,18 +376,28 @@
     .nav-main { grid-column: 1 / -1; grid-row: 2; justify-content: center; gap: 28px; }
     .nav-user { gap: 16px; }
     .brand img { height: 30px; }
-    .hero { min-height: 0; padding-top: 44px; }
+    .front { grid-template-columns: 1fr; }
+    .front-lead { order: -1; padding: 0 0 22px; border-bottom: 1px solid var(--news-rule); }
+    .front-col--l { padding: 18px 0 0; border-right: 0; }
+    .front-col--r { padding: 18px 0 0; border-left: 0; border-top: 3px double var(--news-rule); margin-top: 18px; }
     .grid { grid-template-columns: 1fr 1fr; gap: 40px 16px; }
     .shot { height: clamp(260px, 62vw, 420px); }
     .menu-line { flex-direction: column; gap: 4px; margin-top: 18px; }
     .menu-line .dots { display: none; }
     .menu-line .name { font-size: 16px; }
     .menu-sub { font-size: 9.5px; letter-spacing: .1em; }
-    .tin { grid-template-columns: 1fr; text-align: center; align-content: center; padding-top: 24px; }
-    .tin-scroll .tin { top: 96px; min-height: calc(100vh - 96px); }
-    .tin-stage { width: min(78vw, 360px); margin: 0 auto; }
-    .tin-copy p.body { margin-inline: auto; font-size: 15px; }
-    .pick { justify-content: center; }
+    .paper-mast { grid-template-columns: 1fr; }
+    .paper-ear { display: none; }
+    .paper-dateline { justify-content: center; }
+    .paper-dateline span:not(:nth-child(2)) { display: none; }
+    .paper-body { grid-template-columns: 1fr; }
+    .story--lead { padding-right: 0; border-right: 0; padding-bottom: 24px; border-bottom: 1px solid var(--news-rule); }
+    .paper-side { padding-left: 0; padding-top: 24px; }
+    .ad img { max-width: 420px; margin: 0 auto; }
+    .column-fig { max-width: 340px; }
+    .tin-copy p.body { font-size: 15px; }
+    .tin-open-pair { gap: 14px; }
+    .tin-open-pair .name { font-size: 15px; }
     .wss { grid-template-columns: 1fr; text-align: center; }
     .wss-mark { width: 130px; }
   .wss-copy p.body { margin-inline: auto; font-size: 15px; }
@@ -329,12 +414,11 @@
   @media (prefers-reduced-motion: reduce) {
     .shaker.is-shaking { animation: pour 1.8s cubic-bezier(.45,0,.3,1) !important; }
     .shaker-letter { animation: none !important; opacity: 1; }
+    .reveal { opacity: 1; transform: none; }
   }
   /* ---------- 섹션 컬러: 라일락 틴, 초콜릿 식탁 ---------- */
-  .tin-scroll { background: var(--lilac); }
-  .tin-copy .caps, .tin-copy .pick-name em { color: #6a5a6c; }
-  .pick button { box-shadow: 0 0 0 3px var(--lilac), 0 0 0 4px transparent; }
-  .pick button[aria-checked="true"] { box-shadow: 0 0 0 3px var(--lilac), 0 0 0 4px var(--ink); }
+  .tin-wrap { background: var(--lilac); }
+  .tin .caps, .tin-open-pair .name em { color: #6a5a6c; }
 
   .menu { background: var(--choco); color: var(--choco-ink); }
   .menu-head { border-bottom-color: var(--choco-ink); }
@@ -358,6 +442,7 @@
   <a class="brand" href="#top" aria-label="SALTY WITTY 홈"><img src="img/wordmark.svg" alt="SALTY WITTY"></a>
   <nav class="nav-main caps" aria-label="카테고리">
     <a href="#dressing-table">Dressing Table</a>
+    <a href="#dining-table">Dining Table</a>
     <a href="#">Writing Table</a>
     <a href="#about">About</a>
   </nav>
@@ -369,45 +454,90 @@
 </header>
 
 <main>
-  <section class="hero" aria-label="SALTY WITTY">
-    <div>
-      <div class="table">
-        <img class="table-base" src="img/table-base.png?v=3" alt="">
-        <img class="plate-mark" src="img/wordmark.svg" alt="SALTY WITTY">
-        <button class="shaker shaker--s" type="button" aria-label="소금병 흔들기">
-          <img src="img/shaker-s.png?v=3" alt="">
-          <span class="shaker-letter" aria-hidden="true">S</span>
-        </button>
-        <button class="shaker shaker--w" type="button" aria-label="소금병 흔들기">
-          <img src="img/shaker-w.png?v=3" alt="">
-          <span class="shaker-letter" aria-hidden="true">W</span>
-        </button>
+  <section class="front-wrap" aria-label="SALTY WITTY">
+    <div class="paper-sheet">
+      <header class="paper-mast">
+        <p class="paper-ear paper-ear--l">“Classic things,<br>unusual minds.”</p>
+        <h1 class="paper-name">The Salty Witty Times</h1>
+        <p class="paper-ear paper-ear--r"><b>Weather:</b> Sunny side up.<br>A pinch of wit by evening.</p>
+      </header>
+      <div class="paper-dateline">
+        <span>Vol. I . . . No. 2</span>
+        <span>Seoul, Monday, December 7, 2026</span>
+        <span>Front Page</span>
       </div>
-      <p class="hero-note">Classic things, unusual minds.</p>
+
+      <div class="front">
+        <nav class="front-col front-col--l" aria-label="오늘의 지면">
+          <p class="index-hed">In Today’s Edition</p>
+          <ul class="index">
+            <li><a href="#tin"><em>A2</em><b>The Table Tin</b><span>Brushes arrive in a tin. Nobody asked why.</span></a></li>
+            <li><a href="#dressing-table"><em>B1</em><b>Dressing Table</b><span>Four brushes, zero apologies.</span></a></li>
+            <li><a href="#dining-table"><em>C1</em><b>Dining Table</b><span>A tray stands trial.</span></a></li>
+            <li><a href="#about"><em>D1</em><b>About</b><span>Who said so?</span></a></li>
+          </ul>
+        </nav>
+
+        <article class="front-lead">
+          <h2 class="hed">Salt &amp; Wit Seen<br>at One Table</h2>
+          <p class="dek">Witnesses Say the Shakers Moved on Their Own; Plate Declines to Comment</p>
+          <figure class="front-fig">
+            <div class="table">
+              <img class="table-base" src="img/table-base.png?v=3" alt="">
+              <img class="plate-mark" src="img/wordmark.svg" alt="SALTY WITTY">
+              <button class="shaker shaker--s" type="button" aria-label="소금병 흔들기">
+                <img src="img/shaker-s.png?v=3" alt="">
+                <span class="shaker-letter" aria-hidden="true">S</span>
+              </button>
+              <button class="shaker shaker--w" type="button" aria-label="위트병 흔들기">
+                <img src="img/shaker-w.png?v=3" alt="">
+                <span class="shaker-letter" aria-hidden="true">W</span>
+              </button>
+            </div>
+            <figcaption>The house setting. Touch a shaker to season the plate.</figcaption>
+          </figure>
+        </article>
+
+        <aside class="front-col front-col--r">
+          <p class="kicker">Editorial</p>
+          <h3 class="col-hed">A Pinch of Rebellion</h3>
+          <div class="cols">
+            <p class="by">By the Editors</p>
+            <p>SEOUL — Beautiful old things have always followed the rules. We add a little salt.</p>
+            <p>A classic hair brush, a cat who does not care, a horse who is not impressed. Things you need, with a wink you did not expect.</p>
+          </div>
+        </aside>
+      </div>
     </div>
   </section>
 
-  <div class="tin-scroll">
+  <div class="tin-wrap">
   <section class="tin" id="tin" aria-labelledby="tin-title">
-    <div class="tin-stage" style="--p:0;--q:0">
-      <img class="tin-open" src="img/tin-open.png" alt="열린 틴 안, 식탁 그림 카드 위 접시에 차려진 플럼 브러쉬">
-      <img class="tin-brush" src="img/plum.png" alt="">
-      <img class="tin-shot" src="img/tin.png" alt="테이블 세팅 그림을 양각으로 새긴 은색 철제 틴, 빨간 손잡이">
-    </div>
     <div class="tin-copy">
       <p class="caps">The Table Tin</p>
       <h2 class="tin-title" id="tin-title">Served in a tin.</h2>
       <p class="body">브러쉬는 우리 테이블 세팅을 양각으로 새긴 철제 틴에 담겨 와요. 뚜껑을 열면 식탁 그림 카드 위, 접시에 빗이 차려져 있어요. 다 쓰고 나면 화장대나 책상 위 작은 보관함이 돼요.</p>
-      <p class="pick-label caps">Pick one for the tin</p>
-      <div class="pick" role="radiogroup" aria-label="틴에 넣을 브러쉬 고르기">
-        <button type="button" role="radio" aria-checked="true" data-src="img/plum.png" style="--c:#5b1a33" aria-label="Hochan in Plum"></button>
-        <button type="button" role="radio" aria-checked="false" data-src="img/tortoise.png" style="--c:radial-gradient(circle at 35% 35%, #b5701d 0 22%, #2a1608 23% 60%, #8a4a12 61%)" aria-label="Hochan in Tortoiseshell"></button>
-        <button type="button" role="radio" aria-checked="false" data-src="img/horse.png" style="--c:#e9dcbc" aria-label="Horse in Pearl"></button>
-      </div>
-      <p class="pick-name"><span>Hochan in Plum</span> <em>&nbsp; ₩42,000</em></p>
+    </div>
+    <figure class="tin-closed">
+      <img src="img/tin.png" alt="테이블 세팅 그림을 양각으로 새긴 은색 철제 틴, 빨간 손잡이" loading="lazy">
+    </figure>
+
+    <p class="tin-open-head reveal">Lift the lid.</p>
+    <div class="tin-open-pair">
+      <figure class="reveal">
+        <a href="product-horse-rose.html">
+          <img src="img/tin-open-horse-rose.png" alt="열린 틴 안, 식탁 그림 카드 위 접시에 놓인 반투명 로즈 말 브러쉬" loading="lazy">
+          <figcaption><span class="name">Horse in Rose <em>&nbsp; ₩42,000</em></span></figcaption>
+        </a>
+      </figure>
+      <figure class="reveal">
+        <a href="product-tortoise.html">
+          <img src="img/tin-open-tortoise.png" alt="열린 틴 안, 식탁 그림 카드 위 접시에 놓인 토터스쉘 고양이 브러쉬" loading="lazy">
+          <figcaption><span class="name">Hochan in Tortoiseshell <em>&nbsp; ₩42,000</em></span></figcaption>
+        </a>
+      </figure>
     </div>
   </section>
-
   </div>
 
   <section class="menu" id="dressing-table" aria-labelledby="menu-title">
@@ -432,7 +562,7 @@
         </a>
       </li>
       <li class="item">
-        <a href="#">
+        <a href="product-tortoise.html">
           <figure>
             <div class="shot">
               <img src="img/tortoise.png" alt="다크 토터스쉘 아세테이트 위에 하늘색 고양이를 올린 헤어 브러쉬">
@@ -449,17 +579,83 @@
         <a href="#">
           <figure>
             <div class="shot">
-              <img src="img/horse.png" alt="크림 펄 아세테이트 위에 안경 쓴 말을 올린 헤어 브러쉬">
+              <img src="img/horse-amber.png?v=2" alt="앰버 아세테이트 위에 안경 쓴 말 카메오와 크림색 Not impressed 레터링을 넣은 헤어 브러쉬">
             </div>
             <figcaption>
-              <div class="menu-line"><span class="name">Horse in Pearl</span><span class="dots"></span><span class="price">₩42,000</span></div>
-              <p class="quote">“Sorry, not impressed.”</p>
+              <div class="menu-line"><span class="name">Horse in Amber Caramel</span><span class="dots"></span><span class="price">₩42,000</span></div>
+              <p class="quote">“Not impressed”</p>
+              <p class="menu-sub caps">Cellulose acetate hair brush, 70 × 160 mm</p>
+            </figcaption>
+          </figure>
+        </a>
+      </li>
+      <li class="item">
+        <a href="product-horse-rose.html">
+          <figure>
+            <div class="shot">
+              <img src="img/horse-rose.png" alt="반투명 로즈 핑크 아세테이트 위에 안경 쓴 말 카메오와 갈색 Not impressed 레터링을 넣은 헤어 브러쉬">
+            </div>
+            <figcaption>
+              <div class="menu-line"><span class="name">Horse in Rose</span><span class="dots"></span><span class="price">₩42,000</span></div>
+              <p class="quote">“Not impressed”</p>
               <p class="menu-sub caps">Cellulose acetate hair brush, 70 × 160 mm</p>
             </figcaption>
           </figure>
         </a>
       </li>
     </ul>
+  </section>
+
+  <section class="paper" id="dining-table" aria-labelledby="dining-title">
+    <div class="paper-sheet">
+      <header class="paper-mast">
+        <p class="paper-ear paper-ear--l">“All the Salt<br>That’s Fit to Print.”</p>
+        <h2 class="paper-name" id="dining-title">The Salty Witty Times</h2>
+        <p class="paper-ear paper-ear--r"><b>Weather:</b> Sunny side up.<br>A pinch of wit by evening.</p>
+      </header>
+      <div class="paper-dateline">
+        <span>Vol. I . . . No. 2</span>
+        <span>Seoul, Monday, December 7, 2026</span>
+        <span>Section C . . . Dining Table</span>
+      </div>
+
+      <div class="paper-body">
+        <article class="story story--lead">
+          <a href="#" class="story-link">
+            <h3 class="hed">Tray Found Guilty<br>of Being Too Neat</h3>
+            <p class="dek">Silverware, Shakers and One Plate Refuse to Comment; Rope Handles Hold Firm</p>
+            <figure class="story-fig">
+              <img src="img/dining-tray.jpg?v=3" alt="로프 손잡이 알루미늄 트레이 위에 솔티위티 접시, 포크, 스푼, 소금병, 위트병을 검은 실루엣으로 새긴 트레이" loading="lazy">
+              <figcaption>The Table Tray, aluminium with rope handles. <span class="price">₩68,000</span></figcaption>
+            </figure>
+          </a>
+          <div class="cols">
+            <p class="by">By Our Table Correspondent</p>
+            <p>The accused was found on a dining table late Sunday, carrying a fork, a spoon, a plate and two shakers in perfect order. Witnesses described the arrangement as “suspiciously tidy.”</p>
+            <p>The tray, cast in aluminium and finished with twisted rope handles, declined to explain itself. Its lawyers say it is simply built to hold breakfast, keys or the evening’s small things, and to look good doing it.</p>
+            <p>Asked whether it would loosen up, the tray said nothing. The salt shaker, reached separately, said: “Season to taste.”</p>
+          </div>
+        </article>
+
+        <aside class="paper-side">
+          <a href="#" class="ad">
+            <p class="ad-kicker">Advertisement</p>
+            <p class="ad-hed">Salt &amp; Wit</p>
+            <p class="ad-sub">Candles, Sold Only in Pairs</p>
+            <img src="img/dining-candle.jpg?v=3" alt="호찬이 카메오를 넣은 소금병 캔들과 안경 쓴 말 카메오를 넣은 위트병 캔들" loading="lazy">
+            <p class="ad-copy">One for salt. One for wit.<br>Light both. Argue later.</p>
+            <p class="ad-price">Set of two <b>₩38,000</b></p>
+          </a>
+
+          <section class="column">
+            <p class="column-kicker">Restaurant Review</p>
+            <h3 class="column-hed">A Pinch of Wit, Served Daily</h3>
+            <img class="column-fig" src="img/dining-setting.png" alt="솔티위티 소금병, 위트병, 접시, 포크, 스푼 선 그림">
+            <p class="column-copy">Our critic gives the house setting four forks out of five. “The plate is classic. The shakers are not to be trusted.”</p>
+          </section>
+        </aside>
+      </div>
+    </div>
   </section>
 
   <section class="wss" id="about" aria-label="About">
@@ -538,32 +734,11 @@
       if (e.isIntersecting) { setTimeout(round, 1300); timer = setInterval(round, 5000); }
     }, { threshold: .5 }).observe(document.querySelector('.table'));
   }
-  // 스크롤하면 빗이 틴에서 솟아오름
-  const stage = document.querySelector('.tin-stage');
-  const brush = document.querySelector('.tin-brush');
-  const setP = () => {
-    const scroller = document.querySelector('.tin-scroll');
-    const r = stage.getBoundingClientRect(), vh = innerHeight;
-    const p = reduce ? 1 : Math.min(1, Math.max(0, (vh - r.top - r.height * .35) / (vh * .55)));
-    const sr = scroller.getBoundingClientRect();
-    const t = Math.min(1, Math.max(0, -sr.top / (sr.height - vh)));
-    const q = Math.min(1, Math.max(0, (t - .45) / .3));
-    stage.style.setProperty('--p', p.toFixed(3));
-    stage.style.setProperty('--q', q.toFixed(3));
-    stage.classList.toggle('is-open', q > .5);
-  };
-  addEventListener('scroll', setP, { passive: true }); addEventListener('resize', setP); setP();
-
-  // 빗 고르기: 틴 속으로 쏙 들어갔다가 바뀐 빗이 다시 올라옴
-  const names = { 'img/plum.png': ['Hochan in Plum'], 'img/tortoise.png': ['Hochan in Tortoiseshell'], 'img/horse.png': ['Horse in Pearl'] };
-  document.querySelectorAll('.pick button').forEach(b => b.addEventListener('click', () => {
-    if (b.getAttribute('aria-checked') === 'true') return;
-    document.querySelectorAll('.pick button').forEach(x => x.setAttribute('aria-checked', x === b));
-    document.querySelector('.pick-name span').textContent = names[b.dataset.src][0];
-    if (reduce) { brush.src = b.dataset.src; return; }
-    brush.classList.add('is-sinking');
-    setTimeout(() => { brush.src = b.dataset.src; brush.classList.remove('is-sinking'); }, 380);
-  }));
+  // 스크롤하면 열린 틴 두 장이 살짝 떠오름
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+  }), { threshold: .2 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 </script>
 </body>
 </html>
